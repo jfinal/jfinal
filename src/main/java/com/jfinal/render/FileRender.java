@@ -24,6 +24,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.util.Locale;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -144,7 +145,7 @@ public class FileRender extends Render {
 				return "filename=\"" + encodedFileName + "\"";
 			}
 			
-			userAgent = userAgent.toLowerCase();
+			userAgent = userAgent.toLowerCase(Locale.ROOT);
 			// IE浏览器，只能采用URLEncoder编码
 			if (userAgent.indexOf("msie") != -1) {
 				return "filename=\"" + encodedFileName + "\"";

@@ -21,6 +21,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Locale;
 import java.util.Properties;
 import com.jfinal.core.Const;
 
@@ -221,7 +222,7 @@ public class Prop {
 	public Boolean getBoolean(String key, Boolean defaultValue) {
 		String value = properties.getProperty(key);
 		if (value != null) {
-			value = value.toLowerCase().trim();
+			value = value.toLowerCase(Locale.ROOT).trim();
 			if ("true".equals(value)) {
 				return true;
 			} else if ("false".equals(value)) {

@@ -21,6 +21,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -600,7 +601,7 @@ public abstract class Validator implements Interceptor {
 			addError(errorKey, errorMessage);
 			return ;
 		}
-		value = value.trim().toLowerCase();
+		value = value.trim().toLowerCase(Locale.ROOT);
 		if ("1".equals(value) || "true".equals(value)) {
 			return ;
 		} else if ("0".equals(value) || "false".equals(value)) {

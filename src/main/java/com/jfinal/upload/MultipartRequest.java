@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletRequestWrapper;
@@ -40,7 +41,7 @@ public class MultipartRequest extends HttpServletRequestWrapper {
 			String name = f.getName();
 			int lastIndexOf = name.lastIndexOf(".");
 			if (lastIndexOf > -1) {
-				String suffix = name.substring(lastIndexOf).toLowerCase().trim();
+				String suffix = name.substring(lastIndexOf).toLowerCase(Locale.ROOT).trim();
 				if (".jsp".equals(suffix) || ".jspx".equals(suffix)) {
 					File safeFile = new File(f.getParent(), name + "_unsafe");
 					return super.rename(safeFile);

@@ -21,6 +21,7 @@ import java.text.ParseException;
 import java.util.Date;
 import java.util.Enumeration;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
@@ -377,7 +378,7 @@ public abstract class Controller {
 	private Boolean toBoolean(String value, Boolean defaultValue) {
 		if (StrKit.isBlank(value))
 			return defaultValue;
-		value = value.trim().toLowerCase();
+		value = value.trim().toLowerCase(Locale.ROOT);
 		if ("1".equals(value) || "true".equals(value))
 			return Boolean.TRUE;
 		else if ("0".equals(value) || "false".equals(value))

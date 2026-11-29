@@ -9,6 +9,7 @@ import org.apache.commons.fileupload.servlet.ServletFileUpload;
 import javax.servlet.http.HttpServletRequest;
 import java.io.File;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
@@ -77,7 +78,7 @@ public class ProgressUploadFileKit {
      * @return
      */
     private static boolean isSafeFile(String fileName) {
-        fileName = fileName.trim().toLowerCase();
+        fileName = fileName.trim().toLowerCase(Locale.ROOT);
         return !fileName.endsWith(".jsp") && !fileName.endsWith(".jspx");
     }
 

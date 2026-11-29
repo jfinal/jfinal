@@ -19,6 +19,7 @@ package com.jfinal.plugin.activerecord;
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import javax.sql.DataSource;
 import com.jfinal.kit.StrKit;
 import com.jfinal.plugin.IPlugin;
@@ -347,7 +348,7 @@ public class ActiveRecordPlugin implements IPlugin {
 
 	private void autoConfigDialect(String jdbcUrl) {
 		if (jdbcUrl != null && jdbcUrl.startsWith("jdbc:") && jdbcUrl.substring("jdbc:".length()).contains(":")) {
-			String dialect = jdbcUrl.substring("jdbc:".length(), jdbcUrl.indexOf(":", "jdbc:".length())).toLowerCase();
+			String dialect = jdbcUrl.substring("jdbc:".length(), jdbcUrl.indexOf(":", "jdbc:".length())).toLowerCase(Locale.ROOT);
 			switch (dialect) {
 				case "h2":
 					setDialect(new H2Dialect());

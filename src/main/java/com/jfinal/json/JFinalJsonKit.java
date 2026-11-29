@@ -33,6 +33,7 @@ import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
@@ -808,7 +809,7 @@ public class JFinalJsonKit {
                     for (int k = 0; k < 4 - str.length(); k++) {
                         sb.append('0');
                     }
-                    sb.append(str.toUpperCase());
+                    sb.append(str.toUpperCase(Locale.ROOT));
                 }
                 else {
                     sb.append(ch);

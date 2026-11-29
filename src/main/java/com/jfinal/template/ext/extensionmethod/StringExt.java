@@ -20,6 +20,7 @@ import com.jfinal.kit.StrKit;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.util.Locale;
 
 /**
  * 针对 java.lang.String 的扩展方法
@@ -57,7 +58,7 @@ public class StringExt {
             return null;	// return Boolean.FALSE;
         }
 
-        String value = self.trim().toLowerCase();
+        String value = self.trim().toLowerCase(Locale.ROOT);
         if ("true".equals(value) || "1".equals(value)) {	// 未来考虑 "yes"、"on"
             return Boolean.TRUE;
         } else if ("false".equals(value) || "0".equals(value)) {

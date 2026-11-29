@@ -17,6 +17,7 @@
 package com.jfinal.render;
 
 import java.io.IOException;
+import java.util.Locale;
 import com.jfinal.core.JFinal;
 import com.jfinal.kit.StrKit;
 
@@ -77,7 +78,7 @@ public class RedirectRender extends Render {
 		}
 		
 		// 跳过 http/https 已指定过协议类型的 url，用于支持跨域名重定向
-		if (ret.toLowerCase().startsWith("http")) {
+		if (ret.toLowerCase(Locale.ROOT).startsWith("http")) {
 			return ret;
 		}
 		

@@ -17,6 +17,7 @@
 package com.jfinal.ext.interceptor;
 
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 import com.jfinal.aop.Interceptor;
 import com.jfinal.aop.Invocation;
@@ -79,7 +80,7 @@ public class Restful implements Interceptor {
 		}
 		
 		String controllerPath = inv.getControllerPath();
-		String method = controller.getRequest().getMethod().toUpperCase();
+		String method = controller.getRequest().getMethod().toUpperCase(Locale.ROOT);
 		String urlPara = controller.getPara();
 		if ("GET".equals(method)) {
 			if (urlPara != null && !"edit".equals(methodName)) {

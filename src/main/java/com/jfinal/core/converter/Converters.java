@@ -20,6 +20,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Locale;
 import com.jfinal.kit.TimeKit;
 
 /**
@@ -116,7 +117,7 @@ public class Converters {
 		// mysql type: bit, tinyint(1)
 		@Override
 		public Boolean convert(String s) {
-			String value = s.toLowerCase();
+			String value = s.toLowerCase(Locale.ROOT);
 			if ("true".equals(value) || "1".equals(value) /* || "yes".equals(value) || "on".equals(value) */) {
 				return Boolean.TRUE;
 			}

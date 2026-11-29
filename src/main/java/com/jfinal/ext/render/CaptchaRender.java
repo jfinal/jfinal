@@ -21,6 +21,7 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletOutputStream;
@@ -54,7 +55,7 @@ public class CaptchaRender extends Render {
 	public void render() {
 		BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
 		String vCode = drawGraphic(image);
-		vCode = vCode.toUpperCase();
+		vCode = vCode.toUpperCase(Locale.ROOT);
 		vCode = HashKit.md5(vCode);
 		Cookie cookie = new Cookie(captchaName, vCode);
 		cookie.setMaxAge(-1);
@@ -139,7 +140,7 @@ public class CaptchaRender extends Render {
 			return false;
 		}
 
-		userInputCaptcha = userInputCaptcha.toUpperCase();
+		userInputCaptcha = userInputCaptcha.toUpperCase(Locale.ROOT);
 		userInputCaptcha = HashKit.md5(userInputCaptcha);
 		boolean result = userInputCaptcha.equals(controller.getCookie(captchaName));
 		if (result) {

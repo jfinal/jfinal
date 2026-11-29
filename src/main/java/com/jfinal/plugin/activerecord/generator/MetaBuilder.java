@@ -26,6 +26,7 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
@@ -236,7 +237,7 @@ public class MetaBuilder {
 
 		// 将 oralce 大写的 tableName 转成小写，再生成 modelName
 		if (dialect.isOracle()) {
-			tableName = tableName.toLowerCase();
+			tableName = tableName.toLowerCase(Locale.ROOT);
 		}
 
 		return StrKit.firstCharToUpperCase(StrKit.toCamelCase(tableName));
@@ -494,7 +495,7 @@ public class MetaBuilder {
 	 */
 	protected String buildAttrName(String colName) {
 		if (dialect.isOracle()) {
-			colName = colName.toLowerCase();
+			colName = colName.toLowerCase(Locale.ROOT);
 		}
 		return StrKit.toCamelCase(colName);
 	}

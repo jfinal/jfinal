@@ -20,6 +20,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.util.Locale;
 
 import javax.imageio.ImageIO;
 
@@ -47,7 +48,7 @@ public class ImageKit {
      * @throws IOException
      */
     public static String encodeDataUri(File imageFile) throws IOException{
-        String type = FileKit.getFileExtension(imageFile).toLowerCase();
+        String type = FileKit.getFileExtension(imageFile).toLowerCase(Locale.ROOT);
         if("jpg".equals(type)) {
             type = "jpeg";
         }
@@ -74,7 +75,7 @@ public class ImageKit {
      */
     public static String encodeBase64(File imageFile) throws IOException{
         BufferedImage bi = ImageIO.read(imageFile);
-        String type = FileKit.getFileExtension(imageFile).toLowerCase();
+        String type = FileKit.getFileExtension(imageFile).toLowerCase(Locale.ROOT);
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         ImageIO.write(bi,type, baos);
         return Base64Kit.encode(baos.toByteArray());

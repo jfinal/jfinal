@@ -15,6 +15,7 @@
  */
 package com.jfinal.plugin.hikaricp;
 
+import java.util.Locale;
 import javax.sql.DataSource;
 
 import com.jfinal.kit.StrKit;
@@ -224,13 +225,13 @@ public class HikariCpPlugin implements IPlugin, IDataSourceProvider {
 			config.addDataSourceProperty("printLog", printLog);
 		}
 
-		if(jdbcUrl.toLowerCase().contains(":mysql:")){
+		if(jdbcUrl.toLowerCase(Locale.ROOT).contains(":mysql:")){
 			config.addDataSourceProperty("cachePrepStmts", "true");
 			config.addDataSourceProperty("useServerPrepStmts", "true");
 			config.addDataSourceProperty("prepStmtCacheSize", "256");
 			config.addDataSourceProperty("prepStmtCacheSqlLimit", "2048");
 		}
-		if(jdbcUrl.toLowerCase().contains(":postgresql:")){
+		if(jdbcUrl.toLowerCase(Locale.ROOT).contains(":postgresql:")){
 			if(this.readOnly){
 				config.addDataSourceProperty("readOnly", "true");
 			}

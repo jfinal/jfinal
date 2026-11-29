@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.io.Writer;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 import javax.servlet.http.HttpServletRequest;
@@ -70,7 +71,7 @@ public class ActionReporter {
 			return true;
 		} else {
 			String contentType = request.getContentType();
-			if (contentType != null && contentType.toLowerCase().indexOf("multipart") != -1) {
+			if (contentType != null && contentType.toLowerCase(Locale.ROOT).indexOf("multipart") != -1) {
 				return true;
 			} else {
 				return false;

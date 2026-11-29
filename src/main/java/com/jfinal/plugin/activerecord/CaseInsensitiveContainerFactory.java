@@ -17,6 +17,7 @@
 package com.jfinal.plugin.activerecord;
 
 import java.util.Collection;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -50,7 +51,7 @@ public class CaseInsensitiveContainerFactory implements IContainerFactory {
 
 	private String convertCase(String key) {
 		if (toLowerCase != null) {
-			return toLowerCase ? key.toLowerCase() : key.toUpperCase();
+			return toLowerCase ? key.toLowerCase(Locale.ROOT) : key.toUpperCase(Locale.ROOT);
 		} else {
 			return key;
 		}
