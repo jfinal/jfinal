@@ -103,7 +103,14 @@ public class ModelBuilder {
 			byte[] data = new byte[(int)blob.length()];		// byte[] data = new byte[is.available()];
 			if (data.length == 0)
 				return null;
-			is.read(data);
+			int offset = 0;
+			while (offset < data.length) {
+				int count = is.read(data, offset, data.length - offset);
+				if (count < 0) {
+					break;
+				}
+				offset += count;
+			}
 			return data;
 		} catch (IOException e) {
 			throw new RuntimeException(e);
