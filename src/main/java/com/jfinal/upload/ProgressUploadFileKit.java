@@ -9,7 +9,6 @@ import org.apache.commons.fileupload.servlet.ServletFileUpload;
 import javax.servlet.http.HttpServletRequest;
 import java.io.File;
 import java.util.List;
-import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
@@ -51,16 +50,20 @@ public class ProgressUploadFileKit {
                     fileItem = formItems.stream().filter(item -> (!item.isFormField() && parameterName.equals(item.getFieldName()))).findFirst().orElse(null);
                 }
                 if (fileItem != null) {
-                    // 处理上传的文件
-                    String originFileName = fileItem.getName();
+                    // 处理上传的文件，只取文件名部分，防止客户端文件名中的路径穿越
+                    String originFileName = baseName(fileItem.getName());
                     //判断如果是安全文件 才写入磁盘
                     if(isSafeFile(originFileName)){
                         String newFileName = ProgressUploadFileConfig.getRenameFunc().call(finalUploadPath, originFileName);
-                        String filePath = finalUploadPath + File.separator + newFileName;
-                        File storeFile = new File(filePath);
-                        // 保存文件到硬盘
-                        fileItem.write(storeFile);
-                        progressFile = new UploadFile(parameterName, finalUploadPath, storeFile.getName(), originFileName, fileItem.getContentType());
+                        // rename 结果也必须校验：不得包含路径，且扩展名必须同样安全
+                        File uploadDir = new File(finalUploadPath).getCanonicalFile();
+                        File storeFile = new File(uploadDir, newFileName).getCanonicalFile();
+                        if (isSafeFile(newFileName)
+                                && storeFile.getPath().startsWith(uploadDir.getPath() + File.separator)) {
+                            // 保存文件到硬盘
+                            fileItem.write(storeFile);
+                            progressFile = new UploadFile(parameterName, finalUploadPath, storeFile.getName(), originFileName, fileItem.getContentType());
+                        }
                     }
                 }
 
@@ -77,9 +80,36 @@ public class ProgressUploadFileKit {
      * @param fileName
      * @return
      */
-    private static boolean isSafeFile(String fileName) {
-        fileName = fileName.trim().toLowerCase(Locale.ROOT);
-        return !fileName.endsWith(".jsp") && !fileName.endsWith(".jspx");
+    static boolean isSafeFile(String fileName) {
+        if (fileName == null) {
+            return false;
+        }
+        fileName = baseName(fileName).trim();
+        // Windows 下 "x.jsp::$DATA" 会落盘为 x.jsp，"shell.jsp." / "shell.jsp " 的
+        // 尾随点与空格会被去掉，这类别名一律拒绝，避免绕过扩展名校验
+        if (fileName.isEmpty() || fileName.indexOf(':') != -1
+                || fileName.endsWith(".") || fileName.endsWith(" ")) {
+            return false;
+        }
+        int index = fileName.lastIndexOf('.');
+        if (index == -1 || index == fileName.length() - 1) {
+            // 无扩展名：白名单开启时拒绝，与 MultipartRequest 保持一致
+            return !UploadConfig.whitelistEnabled;
+        }
+        String extName = fileName.substring(index + 1);
+        if (UploadConfig.whitelistEnabled) {
+            return UploadConfig.whitelist.contains(extName);
+        }
+        // 白名单关闭时只限制 jsp、jspx。白名单默认开启
+        return !"jsp".equalsIgnoreCase(extName) && !"jspx".equalsIgnoreCase(extName);
+    }
+
+    private static String baseName(String fileName) {
+        if (fileName == null) {
+            return null;
+        }
+        int index = Math.max(fileName.lastIndexOf('/'), fileName.lastIndexOf('\\'));
+        return index == -1 ? fileName : fileName.substring(index + 1);
     }
 
     /**
