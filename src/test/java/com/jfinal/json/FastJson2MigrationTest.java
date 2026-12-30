@@ -16,6 +16,7 @@ import com.jfinal.core.ActionHandler;
 import com.jfinal.core.Controller;
 import com.jfinal.core.paragetter.BeanGetter;
 import com.jfinal.core.paragetter.JsonRequest;
+import com.jfinal.core.paragetter.LongArrayGetter;
 
 public class FastJson2MigrationTest {
 
@@ -75,6 +76,34 @@ public class FastJson2MigrationTest {
 			controller.setHttpServletRequest(new JsonRequest("{\"users\":[{\"user_name\":\"list\"}]}", emptyRequest()));
 			BeanGetter<List> listGetter = new BeanGetter<>(List.class, "users", parameter);
 			Assert.assertEquals("list", ((User)listGetter.get(null, controller).get(0)).getUserName());
+		} finally {
+			ActionHandler.setResolveJson(resolveJson);
+		}
+	}
+
+	@Test
+	public void bindJsonLongArray() {
+		Assert.assertArrayEquals(new Long[]{4L, 8L}, longIds("[4,8]"));
+		Assert.assertArrayEquals(new Long[]{4L, 2147483648L, null, -8L}, longIds("[4,2147483648,null,-8]"));
+		Assert.assertArrayEquals(new Long[0], longIds("[]"));
+	}
+
+	@Test
+	public void bindJsonLongArrayAtLimits() {
+		Assert.assertArrayEquals(new Long[]{Long.MIN_VALUE, Long.MAX_VALUE},
+			longIds("[-9223372036854775808,9223372036854775807]"));
+		Assert.assertThrows(ArrayStoreException.class, () -> longIds("[9223372036854775808]"));
+		Assert.assertThrows(ArrayStoreException.class, () -> longIds("[-9223372036854775809]"));
+		Assert.assertThrows(ArrayStoreException.class, () -> longIds("[1.5]"));
+	}
+
+	private Long[] longIds(String ids) {
+		Controller controller = new Controller() {};
+		boolean resolveJson = ActionHandler.resolveJson;
+		ActionHandler.setResolveJson(true);
+		try {
+			controller.setHttpServletRequest(new JsonRequest("{\"ids\":" + ids + "}", emptyRequest()));
+			return new LongArrayGetter("ids", null).get(null, controller);
 		} finally {
 			ActionHandler.setResolveJson(resolveJson);
 		}

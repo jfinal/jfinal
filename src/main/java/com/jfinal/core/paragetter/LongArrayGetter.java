@@ -15,6 +15,7 @@
  */
 package com.jfinal.core.paragetter;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import com.alibaba.fastjson2.JSONObject;
@@ -42,7 +43,7 @@ public class LongArrayGetter extends ParaGetter<Long[]> {
 					if (values instanceof String) {
 						ret = to(values.toString());
 					} else if (values instanceof List) {
-						ret = ((List<Long>) values).toArray(new Long[0]);
+						ret = toLongArray((List<?>) values);
 					} else if (values instanceof String[]) {
 						ret = (Long[]) values;
 					}
@@ -55,6 +56,24 @@ public class LongArrayGetter extends ParaGetter<Long[]> {
 			ret = this.getDefaultValue();
 		}
 		return ret;
+	}
+
+	private Long[] toLongArray(List<?> values) {
+		Long[] result = new Long[values.size()];
+		int i = 0;
+		for (Object value : values) {
+			if (value == null || value instanceof Long) {
+				result[i++] = (Long) value;
+			} else if (value instanceof Integer) {
+				result[i++] = ((Integer) value).longValue();
+			} else if (value instanceof BigInteger && ((BigInteger) value).bitLength() < Long.SIZE) {
+				// Fastjson2 可能将 Long.MIN_VALUE 解析为 BigInteger
+				result[i++] = ((BigInteger) value).longValue();
+			} else {
+				throw new ArrayStoreException(value.getClass().getName());
+			}
+		}
+		return result;
 	}
 
 	@Override
