@@ -85,6 +85,14 @@ public class Template {
 
     /**
      * 渲染到 String 中去
+     *
+     * <p>模板中的 {@code #(key.a)} 先取变量 {@code key}，再访问它的属性 {@code a}。
+     * 如果 Map 的键名是 {@code key.a}，可将该 Map 作为模板变量传入，用方括号取值。
+     * <pre>{@code
+     * Kv map = Kv.of("key.a", "value");
+     * Template template = Engine.use().getTemplateByString("#(data['key.a'])");
+     * String result = template.renderToString(Kv.of("data", map)); // value
+     * }</pre>
      */
     public String renderToString(Map<?, ?> data) {
         try (FastStringWriter fsw = env.engineConfig.writerBuffer.getFastStringWriter()) {

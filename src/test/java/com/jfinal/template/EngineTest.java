@@ -26,5 +26,12 @@ public class EngineTest {
 		String result = engine.getTemplateByString("#(key)").renderToString(para);
 		Assert.assertEquals("value", result);
 	}
+
+	@Test
+	public void renderMapKeyContainingDot() {
+		Kv map = Kv.of("key.a", "literal").set("key", Kv.of("a", "nested"));
+		Template template = engine.getTemplateByString("#(data['key.a'])|#(data.key.a)");
+		Assert.assertEquals("literal|nested", template.renderToString(Kv.of("data", map)));
+	}
 }
 
